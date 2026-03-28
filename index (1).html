@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cocktail Search</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { background: #1a1a2e; color: #eee; min-height: 100vh; }
+        h1 { text-align:center; padding:30px 0 10px; font-size:2.2rem; letter-spacing:2px; color:#f0c040; }
+        .search-container { max-width:500px; margin:20px auto 30px; }
+        .card { background:#16213e; border:none; border-radius:14px; overflow:hidden; transition:transform .2s,box-shadow .2s; }
+        .card:hover { transform:translateY(-5px); box-shadow:0 8px 24px rgba(240,192,64,.15); }
+        .card img { height:200px; object-fit:cover; width:100%; background:#0f3460; }
+        .card-title { color:#f0c040; font-weight:700; font-size:1rem; }
+        .card-text { color:#aaa; font-size:.85rem; }
+        .btn-primary { background:#f0c040; border:none; color:#1a1a2e; font-weight:600; }
+        .btn-primary:hover { background:#e0b030; color:#1a1a2e; }
+        #searchInput { background:#16213e; border:1px solid #f0c040; color:#eee; }
+        #searchInput::placeholder { color:#888; }
+        #searchInput:focus { background:#16213e; color:#eee; border-color:#f0c040; box-shadow:0 0 0 .2rem rgba(240,192,64,.25); }
+        .modal-content { background:#16213e; color:#eee; border-radius:16px; }
+        .modal-header { border-bottom:1px solid #2a2a4e; }
+        .modal-title { color:#f0c040; font-weight:700; }
+        .btn-close { filter:invert(1); }
+        .modal-img { width:100%; max-height:280px; object-fit:cover; border-radius:10px; margin-bottom:14px; }
+        .ingredient-badge { display:inline-block; background:#0f3460; color:#f0c040; border-radius:20px; padding:3px 12px; margin:3px; font-size:.82rem; }
+        .spinner-border { color:#f0c040 !important; }
+        #debugInfo { font-size:.75rem; color:#888; text-align:center; margin-top:10px; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>🍹 Cocktail Search</h1>
+    <div class="search-container">
+        <div class="input-group">
+            <input type="text" id="searchInput" class="form-control" placeholder="Search cocktail... (e.g., margarita)" value="margarita">
+            <button class="btn btn-primary" id="searchBtn">Search</button>
+        </div>
+    </div>
+    <div id="loadingSpinner" class="text-center d-none my-4">
+        <div class="spinner-border" role="status"></div>
+        <p class="mt-2" style="color:#f0c040">Loading...</p>
+    </div>
+    <div id="debugInfo"></div>
+    <div class="row" id="cocktailRow"></div>
+</div>
+
+<!-- Modal -->
+<div class="modal fade" id="detailModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="modalTitle"></h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body" id="modalBody"></div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js.js"></script>
+</body>
+</html>
